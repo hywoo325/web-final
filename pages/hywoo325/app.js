@@ -55,16 +55,32 @@ async function loadThing(result, key) {
 		"&MobileOS=ETC&MobileApp=" + appName + "&_type=json&arrange=C&keyword=" + escapeHTML(searchQuery) + "&lDongRegnCd=" + dongRegnCd
 	}
 
+	// 검색
+	const searchInput = document.getElementById("search");
+	if (searchQuery !== null) {
+		searchInput.value = searchQuery;
+	}
+	searchInput.addEventListener("keydown", (e) => {
+		if (e.key !== "Enter") return;
+
+		const query = searchInput.value.trim();
+		goToSearch(query, query === "" ? page : 1);
+	})
+	const searchButton = document.getElementById("search-confirm");
+	searchButton.addEventListener("click", () => {
+		const query = searchInput.value.trim();
+		goToSearch(query, query === "" ? page : 1);
+	})
+
 	const data = await fetchJSON(url);
-	console.log(data);
 	if (data.response.body.items === "") {
 		setState(result, "empty", "관광 명소를 찾을 수 없어요.");
 		return;
 	}
 
-	setState(result, "done", "");
-
 	const totalPages = Math.floor(data.response.body.totalCount / itemsPerPage + 1);
+
+	setState(result, "done", "");
 
 	const section = document.createElement("div");
 	section.className = "card-list";
@@ -90,11 +106,12 @@ async function loadThing(result, key) {
 	// 이전 다음 버튼
 	result.innerHTML += `
 	<div class="page-control">
-		<button type="button" class="prev">이전</button>
-		<p>${page} / ${totalPages}</p>
-		<button type="button" class="next">다음</button>
+	<button type="button" class="prev">이전</button>
+	<p>${page} / ${totalPages}</p>
+	<button type="button" class="next">다음</button>
 	</div>
 	`;
+
 	const prevBtn = result.querySelector(".page-control").querySelector(".prev");
 	prevBtn.addEventListener("click", () => {
 		param.set("page", Number(page) - 1)
@@ -108,23 +125,6 @@ async function loadThing(result, key) {
 		location.href = "index.html?" + param.toString();
 	});
 	nextBtn.disabled = totalPages <= page;
-
-	// 검색
-	const searchInput = document.getElementById("search");
-	if (searchQuery !== null) {
-		searchInput.value = searchQuery;
-	}
-	searchInput.addEventListener("keydown", (e) => {
-		if (e.key !== "Enter") return;
-
-		const query = searchInput.value.trim();
-		goToSearch(query, query === "" ? page : 1);
-	})
-	const searchButton = document.getElementById("search-confirm");
-	searchButton.addEventListener("click", () => {
-		const query = searchInput.value.trim();
-		goToSearch(query, query === "" ? page : 1);
-	})
 }
 
 function goToSearch(query, page) {
