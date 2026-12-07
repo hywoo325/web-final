@@ -1,7 +1,7 @@
-/* 페이지: 플러스원(pages/내아이디/index.html)   만든 사람: 이름(GitHub 아이디)
-   맡은 기능: 플러스원 페이지(쓰는 API: API 이름, 키 이름)
+/* 페이지: 플러스원(pages/hywoo325/index.html)   만든 사람: 김현우(hywoo325)
+   맡은 기능: 플러스원 페이지(쓰는 API: 관광정보 서비스, DATA_GO_KR_KEY)
    수업 밖 문법: 없음(있으면 그 줄 위에 // 출처: 주석)
-   생성형 AI 사용 기록: 없음 / 있으면 내 사이트 README.md의 생성형 AI 사용 내역에 */
+   생성형 AI 사용 기록: 있음 / 있으면 내 사이트 README.md의 생성형 AI 사용 내역에 */
 
 const dongRegnCd = 30
 const baseRequest = "https://apis.data.go.kr/B551011/KorService2/"
