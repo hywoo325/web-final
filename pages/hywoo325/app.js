@@ -188,6 +188,7 @@ async function loadDetail(result, key, id) {
 	}
 	page.querySelectorAll(".back").forEach(e => {
 		e.addEventListener("click", () => {
+			param.delete("id");
 			param.set("page", (pageNum || 1));
 			location.href = "index.html?" + param.toString();
 		})
