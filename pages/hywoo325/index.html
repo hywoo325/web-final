@@ -14,9 +14,14 @@
   <main>
     <h1>대전 탐방</h1>
     <!-- 입력이 필요하면 여기에 둡니다(예: <input id="q" type="search">). 이벤트는 app.js에서 addEventListener로 -->
+    <span id="search-field">
+      <input type="search" name="search" id="search" placeholder="검색...">
+      <button type="button" id="search-confirm">검색</button>
+    </span>
 
     <!-- 결과 칸: app.js가 API 결과를 넣습니다(상태 문구는 setState가 이 바로 위에 넣음) -->
-    <section id="result" class="result"></section>
+    <section id="result" class="result">
+    </section>
   </main>
 
   <!-- 공용 푸터: common.js가 TMDB 고지를 채우고, 아래 출처 한 줄은 그대로 남습니다 -->

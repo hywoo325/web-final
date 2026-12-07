@@ -33,6 +33,23 @@ body {
 	}
 }
 
+#search {
+	border-radius: 100px;
+	border: 1px solid lightgray;
+	height: 32px;
+	padding: 0 12px;
+	margin-bottom: 24px;
+}
+
+#search-confirm {
+	border-radius: 100px;
+	border: 1px solid var(--btn);
+	background-color: white;
+	height: 32px;
+	padding: 0 12px;
+	margin-bottom: 24px;
+}
+
 .card-list {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(min(240px, 100%), 1fr));

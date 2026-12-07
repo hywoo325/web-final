@@ -3,6 +3,10 @@
    수업 밖 문법: 없음(있으면 그 줄 위에 // 출처: 주석)
    생성형 AI 사용 기록: 없음 / 있으면 내 사이트 README.md의 생성형 AI 사용 내역에 */
 
+const dongRegnCd = 30
+const baseRequest = "https://apis.data.go.kr/B551011/KorService2/"
+const appName = "VisitDaejeon"
+
 // app.js : 키가 필요한 API를 불러와 결과 칸에 넣기(4단계). 주석을 따라 여러분이 채웁니다
 async function loadPlusOne() {
 	const result = document.getElementById("result");
@@ -37,9 +41,19 @@ async function loadPlusOne() {
 // 기본 페이지 불러오기
 async function loadThing(result, key) {
 	const itemsPerPage = 14;
-	const page = getParam("page") || 1;
-	const url = "https://apis.data.go.kr/B551011/KorService2/areaBasedList2?serviceKey=" + key +
-	"&numOfRows=" + itemsPerPage + "&pageNo=" + page + "&MobileOS=ETC&MobileApp=VisitDaejeon&_type=json&arrange=A&contentTypeId=12&lDongRegnCd=30"
+	const param = new URLSearchParams(location.search);
+	const page = param.get("page") || 1;
+	const searchQuery = param.get("search");
+
+	let url = baseRequest + "areaBasedList2?serviceKey=" + key +
+	"&numOfRows=" + itemsPerPage + "&pageNo=" + page +
+	"&MobileOS=ETC&MobileApp=" + appName + "&_type=json&arrange=C&contentTypeId=12&lDongRegnCd=" + dongRegnCd
+
+	if (searchQuery !== null) {
+		url = baseRequest + "searchKeyword2?serviceKey=" + key +
+		"&numOfRows=" + itemsPerPage + "&pageNo=" + page +
+		"&MobileOS=ETC&MobileApp=" + appName + "&_type=json&arrange=C&keyword=" + escapeHTML(searchQuery) + "&lDongRegnCd=" + dongRegnCd
+	}
 
 	const data = await fetchJSON(url);
 	console.log(data);
@@ -82,22 +96,61 @@ async function loadThing(result, key) {
 	</div>
 	`;
 	const prevBtn = result.querySelector(".page-control").querySelector(".prev");
-	prevBtn.addEventListener("click", () => { location.href = `./index.html?page=${Number(page) - 1}` });
+	prevBtn.addEventListener("click", () => {
+		param.set("page", Number(page) - 1)
+		location.href = "index.html?" + param.toString();
+	});
 	prevBtn.disabled = page <= 1;
 
 	const nextBtn = result.querySelector(".page-control").querySelector(".next")
-	nextBtn.addEventListener("click", () => { location.href = `./index.html?page=${Number(page) + 1}` });
+	nextBtn.addEventListener("click", () => {
+		param.set("page", Number(page) + 1)
+		location.href = "index.html?" + param.toString();
+	});
 	nextBtn.disabled = totalPages <= page;
+
+	// 검색
+	const searchInput = document.getElementById("search");
+	if (searchQuery !== null) {
+		searchInput.value = searchQuery;
+	}
+	searchInput.addEventListener("keydown", (e) => {
+		if (e.key !== "Enter") return;
+
+		const query = searchInput.value.trim();
+		goToSearch(query, query === "" ? page : 1);
+	})
+	const searchButton = document.getElementById("search-confirm");
+	searchButton.addEventListener("click", () => {
+		const query = searchInput.value.trim();
+		goToSearch(query, query === "" ? page : 1);
+	})
+}
+
+function goToSearch(query, page) {
+	const param = new URLSearchParams(location.search);
+	// 같은 검색어를 걸러 요청 절약
+	if (param.get("search") === query) { return; }
+
+	if (query !== "") {
+		param.set("search", query);
+	} else {
+		param.delete("search");
+	}
+	param.set("page", page);
+	location.href = "index.html?" + param.toString();
 }
 
 
 // 상세 페이지 불러오기
 async function loadDetail(result, key, id) {
-	const url = "https://apis.data.go.kr/B551011/KorService2/detailCommon2?serviceKey=" + key +
-	"&MobileOS=ETC&MobileApp=VisitDaejeon&_type=json&contentId=" + id + "&numOfRows=14&pageNo=1"
-	const data = await fetchJSON(url);
+	document.getElementById("search-field").hidden = true;
+
+	const param = new URLSearchParams(location.search);
 	const pageNum = getParam("page") || 1;
-	console.log(data);
+	const url = "https://apis.data.go.kr/B551011/KorService2/detailCommon2?serviceKey=" + key +
+	"&MobileOS=ETC&MobileApp=" + appName + "&_type=json&contentId=" + id + "&numOfRows=14&pageNo=1"
+	const data = await fetchJSON(url);
 	if (data.response.body.items === "") {
 		setState(result, "empty", "일치하는 관광 명소를 찾을 수 없어요.");
 		return;
@@ -135,7 +188,8 @@ async function loadDetail(result, key, id) {
 	}
 	page.querySelectorAll(".back").forEach(e => {
 		e.addEventListener("click", () => {
-			location.href = "./index.html?page=" + (pageNum || 1);
+			param.set("page", (pageNum || 1));
+			location.href = "index.html?" + param.toString();
 		})
 	})
 }
