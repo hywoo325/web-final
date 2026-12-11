@@ -39,13 +39,21 @@
 
 | 받아 간 사람 아이디 | PR 링크 |
 |---|---|
-| | |
+| imzero281 | https://github.com/imzero281/web-final/pull/2 |
+| faraaaway | https://github.com/faraaaway/web-final/pull/4 |
+| chob334-cpu | https://github.com/chob334-cpu/web-final/pull/2 |
+| 030-4aud | https://github.com/030-4aud/web-final/pull/3 |
+| lehai26 | https://github.com/Lehai26/web-final/pull/6 |
 
 받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
 
 | 보낸 사람 아이디 | 페이지 이름 | PR 링크 |
 |---|---|---|
-| | | |
+| imzero281 | 옷씨 | https://github.com/hywoo325/web-final/pull/2 |
+| chop334-cpu | 자리요 | https://github.com/hywoo325/web-final/pull/3 |
+| faraaway | 영화 OST 찾기 | https://github.com/hywoo325/web-final/pull/4 |
+| 030-4aud | 오늘의 영화표 | https://github.com/hywoo325/web-final/pull/1 |
+| lehai26 | 맛집 찾기 | https://github.com/hywoo325/web-final/pull/5 |
 
 ## 첫 사용자 의견과 고친 것
 - 받은 의견 3줄 :
