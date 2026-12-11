@@ -4,7 +4,7 @@
 - 만든 사람 : 김현우(hywoo325)
 - 사이트 주소 : https://hywoo325.github.io/web-final/
 - 저장소 주소 : https://github.com/hywoo325/web-final
-- Velog 글 : https://velog.io/@hywoo325/...
+- Velog 글 : https://velog.io/@hywoo325/web-basic26-final
 - 키 관리 : 키는 keys.js에 적어 저장소에 함께 올립니다(공개). 브라우저가 부르는 키는 어떻게 해도 배포 사이트에서 보이므로 무료 교육용 키만 씁니다.
 
 ## 페이지
