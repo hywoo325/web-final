@@ -183,7 +183,11 @@ async function loadDetail(result, key, id) {
 	} else {
 		btn.addEventListener("click", () => {
 			// 새 창에서 열기: https://hianna.tistory.com/478
-			window.open(item.homepage)
+			let target = item.homepage;
+			if (!a.startsWith("http://") && !a.startsWith("https://")) {
+				target = "https://" + target;
+			}
+			window.open(target);
 		})
 	}
 	page.querySelectorAll(".back").forEach(e => {
