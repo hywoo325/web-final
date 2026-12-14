@@ -184,9 +184,7 @@ async function loadDetail(result, key, id) {
 		btn.addEventListener("click", () => {
 			// 새 창에서 열기: https://hianna.tistory.com/478
 			let target = item.homepage;
-			if (!a.startsWith("http://") && !a.startsWith("https://")) {
-				target = "https://" + target;
-			}
+			target = target.slice(target.includes("http://") ? target.indexOf("http://") : target.indexOf("https://"))
 			window.open(target);
 		})
 	}
