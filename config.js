@@ -8,5 +8,6 @@ const CONFIG = {
     { id: "faraaaway", name: "영화 OST 찾기" },
     { id: "030-4aud", name: "그날의 영화표" },
     { id: "lehai26", name: "맛집 찾기" },
+    { id: "iyun31013-crypto", name: "BOX:Best" },
   ]
 };
